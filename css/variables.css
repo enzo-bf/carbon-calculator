@@ -1,0 +1,14 @@
+:root {
+  --green-900: #123b2a;
+  --green-700: #1f704c;
+  --green-500: #39a86b;
+  --green-100: #dff3e6;
+  --ink: #183028;
+  --muted: #74817a;
+  --paper: #f7faf7;
+  --white: #ffffff;
+  --line: #dfe9e2;
+  --yellow: #e6a92f;
+  --red: #d76552;
+  --shadow: 0 18px 55px rgba(27, 71, 48, .09);
+}

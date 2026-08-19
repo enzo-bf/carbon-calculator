@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/
+coverage/
+.env
+*.log
+__pycache__/
+*.py[cod]
+.venv/

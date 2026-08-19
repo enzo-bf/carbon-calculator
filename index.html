@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Simule e acompanhe as emissoes de CO2 dos seus trajetos.">
+	<title>Carbon Calculator | Mobilidade consciente</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/variables.css">
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+	<header class="site-header">
+		<a class="brand" href="./" aria-label="Carbon Calculator - inicio">
+			<span class="brand-mark" aria-hidden="true">↗</span>
+			<span>Carbon <em>Calculator</em></span>
+		</a>
+		<span class="header-status"><i></i> Simulacao local</span>
+	</header>
+
+	<main class="page-shell">
+		<section class="intro" aria-labelledby="page-title">
+			<p class="eyebrow">MOBILIDADE CONSCIENTE <span></span></p>
+			<h1 id="page-title">Cada trajeto conta.</h1>
+			<p class="intro-copy">Estime a pegada de carbono das suas viagens e transforme dados em escolhas mais sustentaveis.</p>
+		</section>
+
+		<section class="workspace" aria-label="Calculadora de emissoes">
+			<div class="calculator-panel panel">
+				<div class="panel-heading">
+					<div><span class="step-label">01 / SIMULE</span><h2>Seu proximo trajeto</h2></div>
+					<span class="mock-badge">ROTAS MOCKADAS</span>
+				</div>
+				<form id="calculator-form" novalidate>
+					<fieldset class="calculation-mode">
+						<legend>Modo de calculo</legend>
+						<div class="mode-options">
+							<label><input type="radio" name="calculation-mode" value="mock" checked><span>Rota simulada</span></label>
+							<label><input type="radio" name="calculation-mode" value="manual"><span>Distancia manual</span></label>
+						</div>
+					</fieldset>
+					<div class="route-fields">
+						<label for="origin">Origem <span>*</span><input id="origin" name="origin" list="places" placeholder="Ex.: Sorocaba" autocomplete="off" required></label>
+						<span class="route-line" aria-hidden="true"></span>
+						<label for="destination">Destino <span>*</span><input id="destination" name="destination" list="places" placeholder="Ex.: Sao Paulo" autocomplete="off" required></label>
+					</div>
+					<div id="manual-distance-field" class="manual-distance-field" hidden>
+						<label for="manual-distance">Distancia percorrida <span>*</span><input id="manual-distance" name="manual-distance" type="number" min="0.01" step="0.01" placeholder="Ex.: 120"></label>
+					</div>
+					<datalist id="places"><option value="Sorocaba"><option value="Sao Paulo"><option value="Campinas"><option value="Santos"><option value="Jundiai"></datalist>
+					<fieldset>
+						<legend>Tipo de veiculo</legend>
+						<div id="vehicle-options" class="vehicle-options"></div>
+					</fieldset>
+					<p id="form-message" class="form-message" role="alert" hidden></p>
+					<button id="calculate-button" class="primary-button" type="submit"><span class="button-label">Calcular emissao</span><span class="button-spinner" aria-hidden="true"></span><span class="button-arrow" aria-hidden="true">→</span></button>
+				</form>
+			</div>
+
+			<aside class="result-panel panel" aria-live="polite">
+				<div class="panel-heading result-heading"><span class="step-label">02 / RESULTADO</span><span class="result-dot"></span></div>
+				<div id="result-empty" class="result-empty"><div class="empty-icon">CO<sub>2</sub></div><h2>Aguardando simulacao</h2><p>Preencha os dados ao lado para visualizar o impacto do seu trajeto.</p></div>
+				<div id="result-content" hidden>
+					<p class="result-kicker">IMPACTO ESTIMADO</p><p id="result-emission" class="result-emission">0 kg CO2</p>
+					<div class="result-level"><span id="result-level">Baixa emissao</span><span id="result-vehicle">Carro</span></div>
+					<div class="result-stats"><div><small>Distancia</small><strong id="result-distance">0 km</strong></div><div><small>Fator de emissao</small><strong id="result-factor">0 kg CO2/km</strong></div></div>
+				</div>
+			</aside>
+		</section>
+
+		<section class="insights" aria-label="Visao geral">
+			<div class="section-title"><div><span class="step-label">03 / ACOMPANHE</span><h2>Visao geral</h2></div><span class="section-note">Ultimas simulacoes</span></div>
+			<div class="metric-grid"><article class="metric-card"><span class="metric-icon leaf">✦</span><small>Emissao desta simulacao</small><strong id="metric-emission">--</strong><span id="metric-level" class="metric-trend">Aguardando dados</span></article><article class="metric-card"><span class="metric-icon route">↝</span><small>Distancia percorrida</small><strong id="metric-distance">--</strong><span class="metric-trend neutral">Rota selecionada</span></article><article class="metric-card"><span class="metric-icon vehicle">▱</span><small>Veiculo escolhido</small><strong id="metric-vehicle">--</strong><span class="metric-trend neutral">Fator aplicado</span></article></div>
+		</section>
+
+		<section class="history-section" aria-labelledby="history-title"><div class="section-title"><div><span class="step-label">04 / MEMORIA</span><h2 id="history-title">Historico recente</h2></div><div class="history-actions"><button id="export-history" class="text-button" type="button" hidden>Exportar JSON</button><button id="clear-history" class="text-button" type="button" hidden>Limpar historico</button></div></div><div id="history-list" class="history-list"></div><div class="chart-panel"><div class="section-title"><h3>Evolucao das emissoes</h3><span class="section-note">Ultimos registros</span></div><canvas id="emissions-chart" height="110" aria-label="Grafico das emissoes recentes"></canvas></div></section>
+	</main>
+	<footer><span>CARBON CALCULATOR <b>·</b> FASE 1</span><span>Dados de rotas simulados para fins de demonstracao</span></footer>
+		<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+		<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+	<script type="module" src="js/app.js"></script>
+</body>
+</html>

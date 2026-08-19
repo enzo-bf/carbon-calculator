@@ -1,0 +1,11 @@
+@media (max-width: 760px) {
+  .site-header { height: 72px; padding: 0 22px; }.header-status { font-size: 0; }.header-status i { margin: 0; width: 8px; height: 8px; }
+  .page-shell { width: min(100% - 36px, 560px); }.intro { padding: 48px 0 32px; }.intro h1 { font-size: 43px; letter-spacing: -1.8px; }.intro-copy { font-size: 14px; }
+  .workspace { grid-template-columns: 1fr; }.calculator-panel, .result-panel { padding: 25px 21px; }.route-fields { grid-template-columns: 1fr; gap: 15px; margin: 30px 0 25px; }.route-line { display: none; }.vehicle-options { grid-template-columns: repeat(2, 1fr); }.result-panel { min-height: 320px; }.result-empty { padding-top: 40px; }.result-kicker { margin-top: 38px; }.result-emission { font-size: 32px; }
+  .insights, .history-section { padding-top: 48px; }.metric-grid, .history-list { grid-template-columns: 1fr; }.metric-card { min-height: 112px; }footer { flex-direction: column; gap: 8px; padding: 20px 22px; }
+}
+@media (max-width: 760px) {
+  .mode-options { flex-direction: column; }
+  .history-actions { gap: 10px; flex-direction: column; align-items: flex-end; }
+  .chart-panel { padding: 16px; }
+}
